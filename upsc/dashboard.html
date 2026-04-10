@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - UPSC Study Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="dashboard.html" class="nav-link active">📊 Dashboard</a>
+                <a href="subjects/history.html" class="nav-link">📜 History</a>
+                <a href="subjects/economics.html" class="nav-link">📊 Economics</a>
+                <a href="subjects/geography.html" class="nav-link">🌍 Geography</a>
+                <a href="subjects/polity.html" class="nav-link">⚖️ Polity</a>
+                <a href="subjects/science.html" class="nav-link">🔬 Science</a>
+                <a href="contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="btn-icon" title="Notifications">🔔</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Hero -->
+    <section class="subject-header" style="background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);">
+        <div class="container">
+            <div class="subject-breadcrumb">
+                <a href="index.html">Home</a> / Dashboard
+            </div>
+            <h1 class="subject-title">📊 Your Progress Dashboard</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 10px; max-width: 600px;">
+                Track your study progress, maintain streaks, and achieve your UPSC goals with powerful analytics.
+            </p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="section" style="margin-top: -40px;">
+        <div class="container">
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="subjects/history.html" class="quick-action-btn">
+                    <div class="icon">📜</div>
+                    <div class="label">Continue History</div>
+                </a>
+                <a href="subjects/economics.html" class="quick-action-btn">
+                    <div class="icon">📊</div>
+                    <div class="label">Continue Economics</div>
+                </a>
+                <a href="subjects/geography.html" class="quick-action-btn">
+                    <div class="icon">🌍</div>
+                    <div class="label">Continue Geography</div>
+                </a>
+                <a href="subjects/polity.html" class="quick-action-btn">
+                    <div class="icon">⚖️</div>
+                    <div class="label">Continue Polity</div>
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h4>📖 Total Pages</h4>
+                    <div class="number" id="pages-completed">0</div>
+                    <div class="trend">+3 today</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>📈 Overall Progress</h4>
+                    <div class="number" id="overall-percentage">0%</div>
+                    <div class="trend">Keep pushing!</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>🔥 Current Streak</h4>
+                    <div class="number" id="current-streak">0</div>
+                    <div class="trend">days</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>🏆 Best Streak</h4>
+                    <div class="number" id="best-streak">0</div>
+                    <div class="trend">days</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <!-- Overall Progress Ring -->
+                <div class="chart-card">
+                    <h3>🎯 Overall Progress</h3>
+                    <div style="display: flex; align-items: center; gap: 40px;">
+                        <div class="progress-ring-container">
+                            <div class="progress-ring" id="overall-progress-ring">
+                                <svg width="180" height="180">
+                                    <circle class="progress-ring-bg" cx="90" cy="90" r="80"></circle>
+                                    <circle class="progress-ring-fill" cx="90" cy="90" r="80"></circle>
+                                </svg>
+                                <div class="progress-ring-text">
+                                    <div class="percentage">0%</div>
+                                    <div class="label">Complete</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="subject-progress-list" id="subject-list">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Streak -->
+                <div class="chart-card">
+                    <div class="streak-display">
+                        <h3>🔥 Study Streak</h3>
+                        <div class="streak-number" id="streak-number">0</div>
+                        <div class="streak-label" id="streak-label">days</div>
+                        <div class="streak-calendar" id="streak-calendar">
+                            <!-- Calendar days will be populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 20px; margin-bottom: 15px;">Weekly Activity</h4>
+                    <div class="weekly-activity" id="weekly-activity-bars">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Progress & Achievements -->
+            <div class="charts-grid">
+                <!-- Subject Progress Chart -->
+                <div class="chart-card">
+                    <h3>📚 Subject-wise Progress</h3>
+                    <div class="chart-wrapper" style="height: 300px;">
+                        <canvas id="subject-progress-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="chart-card">
+                    <h3>🏆 Achievements</h3>
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Goals -->
+            <div class="charts-grid">
+                <!-- Recent Activity -->
+                <div class="chart-card">
+                    <h3>📋 Recent Activity</h3>
+                    <div class="recent-activity" id="recent-activity-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Daily Goals -->
+                <div class="chart-card">
+                    <h3>🎯 Today's Goals</h3>
+                    <div class="goals-section" id="daily-goals">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Activity Chart -->
+            <div class="chart-card" style="margin-top: 25px;">
+                <h3>📈 Weekly Study Activity</h3>
+                <div class="chart-wrapper" style="height: 250px;">
+                    <canvas id="weekly-activity-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Dashboard initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            initDashboard();
+            loadDailyGoals();
+        });
+
+        function loadDailyGoals() {
+            const goalsContainer = document.getElementById('daily-goals');
+            const goals = StorageManager.getDailyGoals();
+            
+            goalsContainer.innerHTML = goals.goals.map(goal => `
+                <div class="goal-item" onclick="toggleGoal(${goal.id})">
+                    <div class="goal-checkbox ${goal.completed ? 'checked' : ''}" id="goal-${goal.id}">
+                        ${goal.completed ? '✓' : ''}
+                    </div>
+                    <span class="goal-text">${goal.text}</span>
+                </div>
+            `).join('');
+        }
+
+        function toggleGoal(goalId) {
+            const goals = StorageManager.getDailyGoals();
+            const goal = goals.goals.find(g => g.id === goalId);
+            if (goal) {
+                goal.completed = !goal.completed;
+                StorageManager.set('upsc_daily_goals', goals);
+                
+                const checkbox = document.getElementById(`goal-${goalId}`);
+                if (checkbox) {
+                    checkbox.classList.toggle('checked');
+                    checkbox.innerHTML = goal.completed ? '✓' : '';
+                }
+                
+                if (goal.completed) {
+                    showToast('🎉 Goal completed!', 'success');
+                    StorageManager.updateStreak();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+

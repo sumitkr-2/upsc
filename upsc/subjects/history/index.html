@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Book - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../../index.html" class="nav-link">🏠 Home</a>
+                <a href="../../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="index.html" class="nav-link active">📜 History</a>
+                <a href="../economics/index.html" class="nav-link">📊 Economics</a>
+                <a href="../geography/index.html" class="nav-link">🌍 Geography</a>
+                <a href="../polity/index.html" class="nav-link">⚖️ Polity</a>
+                <a href="../science/index.html" class="nav-link">🔬 Science</a>
+                <a href="../../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Book Navigation Sidebar -->
+    <aside class="book-sidebar" id="book-sidebar">
+        <div class="sidebar-header">
+            <h3>📜 History Book</h3>
+            <button class="sidebar-close" onclick="toggleSidebar()">×</button>
+        </div>
+        
+        <div class="book-tabs">
+            <button class="book-tab active" data-book="ancient">Ancient</button>
+            <button class="book-tab" data-book="medieval">Medieval</button>
+            <button class="book-tab" data-book="modern">Modern</button>
+        </div>
+
+        <!-- Ancient India Chapters -->
+        <div class="chapter-list active" id="list-ancient">
+            <div class="chapter-item" onclick="openChapter('ancient', 1)">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">Indus Valley Civilization</span>
+                <span class="chapter-status" id="status-ancient-1">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('ancient', 2)">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">Vedic Period</span>
+                <span class="chapter-status" id="status-ancient-2">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('ancient', 3)">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">Mahajanapadas</span>
+                <span class="chapter-status" id="status-ancient-3">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('ancient', 4)">
+                <span class="chapter-number">4</span>
+                <span class="chapter-title">Maurya Empire</span>
+                <span class="chapter-status" id="status-ancient-4">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('ancient', 5)">
+                <span class="chapter-number">5</span>
+                <span class="chapter-title">Gupta Empire</span>
+                <span class="chapter-status" id="status-ancient-5">○</span>
+            </div>
+        </div>
+
+        <!-- Medieval India Chapters -->
+        <div class="chapter-list" id="list-medieval">
+            <div class="chapter-item" onclick="openChapter('medieval', 1)">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">Delhi Sultanate</span>
+                <span class="chapter-status" id="status-medieval-1">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('medieval', 2)">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">Vijayanagara Empire</span>
+                <span class="chapter-status" id="status-medieval-2">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('medieval', 3)">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">Mughal Empire</span>
+                <span class="chapter-status" id="status-medieval-3">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('medieval', 4)">
+                <span class="chapter-number">4</span>
+                <span class="chapter-title">Bhakti Movement</span>
+                <span class="chapter-status" id="status-medieval-4">○</span>
+            </div>
+        </div>
+
+        <!-- Modern India Chapters -->
+        <div class="chapter-list" id="list-modern">
+            <div class="chapter-item" onclick="openChapter('modern', 1)">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">British East India Company</span>
+                <span class="chapter-status" id="status-modern-1">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('modern', 2)">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">1857 Revolt</span>
+                <span class="chapter-status" id="status-modern-2">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('modern', 3)">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">Freedom Movement</span>
+                <span class="chapter-status" id="status-modern-3">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('modern', 4)">
+                <span class="chapter-number">4</span>
+                <span class="chapter-title">Independence & Partition</span>
+                <span class="chapter-status" id="status-modern-4">○</span>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="book-progress">
+                <span>Progress</span>
+                <div class="progress-bar-small">
+                    <div class="progress-fill" id="book-progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="progress-percent">0%</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toggle Sidebar Button -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">📑</button>
+
+    <!-- Main Content Area -->
+    <main class="book-main">
+        <!-- Welcome Screen -->
+        <section class="book-welcome" id="welcome-screen">
+            <div class="welcome-content">
+                <div class="welcome-icon">📜</div>
+                <h1>Indian History Book</h1>
+                <p>A comprehensive guide to Indian History for UPSC Civil Services Examination</p>
+                
+                <div class="book-parts">
+                    <div class="book-part" onclick="openChapter('ancient', 1)">
+                        <div class="part-icon">🏛️</div>
+                        <h3>Ancient India</h3>
+                        <p>Indus Valley to Gupta Empire</p>
+                        <span class="part-chapters">5 Chapters</span>
+                    </div>
+                    <div class="book-part" onclick="openChapter('medieval', 1)">
+                        <div class="part-icon">⚔️</div>
+                        <h3>Medieval India</h3>
+                        <p>Delhi Sultanate to Mughals</p>
+                        <span class="part-chapters">4 Chapters</span>
+                    </div>
+                    <div class="book-part" onclick="openChapter('modern', 1)">
+                        <div class="part-icon">🗽</div>
+                        <h3>Modern India</h3>
+                        <p>British Raj to Independence</p>
+                        <span class="part-chapters">4 Chapters</span>
+                    </div>
+                </div>
+
+                <div class="quick-links">
+                    <h3>Quick Access</h3>
+                    <a href="cheatsheet.html" class="quick-link">⚡ Cheatsheet</a>
+                    <a href="summary.html" class="quick-link">📋 Summary</a>
+                    <a href="details.html" class="quick-link">📖 Detailed Notes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Reading Screen (Hidden by default) -->
+        <section class="chapter-reading" id="chapter-screen" style="display: none;">
+            <div class="chapter-nav-top">
+                <button class="chapter-nav-btn" onclick="closeChapter()">← Back to Book</button>
+                <div class="chapter-info">
+                    <span id="current-section">Ancient India</span>
+                    <span class="separator">|</span>
+                    <span id="current-chapter">Chapter 1</span>
+                </div>
+            </div>
+
+            <div class="chapter-content" id="chapter-content">
+                <!-- Chapter content will be loaded here -->
+            </div>
+
+            <div class="chapter-nav-bottom">
+                <button class="chapter-nav-btn prev" id="btn-prev" onclick="prevChapter()">
+                    ← Previous
+                </button>
+                <div class="page-indicator">
+                    <span class="current-page" id="current-page-num">1</span>
+                    <span class="total-pages">/ <span id="total-pages-num">5</span></span>
+                </div>
+                <button class="chapter-nav-btn next" id="btn-next" onclick="nextChapter()">
+                    Next →
+                </button>
+            </div>
+
+            <div class="chapter-actions">
+                <button class="btn btn-secondary" onclick="markPageComplete()">
+                    ✓ Mark as Complete
+                </button>
+                <button class="btn btn-secondary" onclick="addBookmark()">
+                    🔖 Bookmark
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../../index.html">Home</a>
+                    <a href="../../dashboard.html">Dashboard</a>
+                    <a href="../../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../../js/storage.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        // Book State
+        let currentSection = null;
+        let currentChapter = null;
+        let totalChapters = { ancient: 5, medieval: 4, modern: 4 };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initBookTabs();
+            loadBookProgress();
+        });
+
+        // Book Tab Navigation
+        function initBookTabs() {
+            const tabs = document.querySelectorAll('.book-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const book = this.dataset.book;
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding chapter list
+                    document.querySelectorAll('.chapter-list').forEach(list => {
+                        list.classList.remove('active');
+                    });
+                    document.getElementById('list-' + book).classList.add('active');
+                });
+            });
+        }
+
+        // Open Chapter
+        function openChapter(section, chapter) {
+            currentSection = section;
+            currentChapter = chapter;
+            
+            // Hide welcome, show chapter
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('chapter-screen').style.display = 'block';
+            
+            // Update navigation info
+            const sectionNames = {
+                ancient: 'Ancient India',
+                medieval: 'Medieval India',
+                modern: 'Modern India'
+            };
+            document.getElementById('current-section').textContent = sectionNames[section];
+            document.getElementById('current-chapter').textContent = 'Chapter ' + chapter;
+            document.getElementById('current-page-num').textContent = chapter;
+            document.getElementById('total-pages-num').textContent = totalChapters[section];
+            
+            // Load chapter content
+            loadChapterContent(section, chapter);
+            
+            // Update button states
+            updateNavButtons();
+            
+            // Save reading position
+            StorageManager.saveLastVisitedPage(
+                `subjects/history/book/${section}-${chapter}.html`,
+                `${sectionNames[section]} - Chapter ${chapter}`
+            );
+        }
+
+        // Close Chapter / Back to Book
+        function closeChapter() {
+            document.getElementById('welcome-screen').style.display = 'block';
+            document.getElementById('chapter-screen').style.display = 'none';
+            currentSection = null;
+            currentChapter = null;
+        }
+
+        // Load Chapter Content
+        function loadChapterContent(section, chapter) {
+            const titles = {
+                ancient: [
+                    'Indus Valley Civilization',
+                    'Vedic Period',
+                    'Mahajanapadas',
+                    'Maurya Empire',
+                    'Gupta Empire'
+                ],
+                medieval: [
+                    'Delhi Sultanate',
+                    'Vijayanagara Empire',
+                    'Mughal Empire',
+                    'Bhakti Movement'
+                ],
+                modern: [
+                    'British East India Company',
+                    '1857 Revolt',
+                    'Freedom Movement',
+                    'Independence & Partition'
+                ]
+            };
+            
+            const contentFile = `../../content/history/${section}-${chapter}.md`;
+            const contentDiv = document.getElementById('chapter-content');
+            
+            document.getElementById('chapter-title').textContent = 
+                `Chapter ${chapter}: ${titles[section][chapter - 1]}`;
+            
+            // Fetch markdown content
+            fetch(contentFile)
+                .then(response => {
+                    if (!response.ok) throw new Error('File not found');
+                    return response.text();
+                })
+                .then(markdown => {
+                    contentDiv.innerHTML = `
+                        <div class="chapter-header">
+                            <h1>Chapter ${chapter}: ${titles[section][chapter - 1]}</h1>
+                        </div>
+                        <div class="chapter-body">
+                            ${convertMarkdownToHtml(markdown)}
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    contentDiv.innerHTML = `
+                        <div class="chapter-header">
+                            <h1>Chapter ${chapter}: ${titles[section][chapter - 1]}</h1>
+                        </div>
+                        <div class="chapter-body">
+                            <p>Loading chapter content...</p>
+                            <p><em>Create the file: <code>${contentFile}</code></em></p>
+                            <div class="highlight">
+                                <h3>📝 Add your notes here:</h3>
+                                <p>Write about <strong>${titles[section][chapter - 1]}</strong> including:</p>
+                                <ul>
+                                    <li>Key facts and dates</li>
+                                    <li>Important events</li>
+                                    <li>Historical significance</li>
+                                    <li>UPSC relevant points</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+
+        // Simple Markdown to HTML converter
+        function convertMarkdownToHtml(markdown) {
+            let html = markdown;
+            
+            // Headers
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            
+            // Bold
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Italic
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            
+            // Lists
+            html = html.replace(/^\- (.*$)/gim, '<li>$1</li>');
+            html = html.replace(/^(\d+)\. (.*$)/gim, '<li>$2</li>');
+            
+            // Unordered lists wrapper
+            html = html.replace(/(<li>.*<\/li>\n)+/g, '<ul>$&</ul>');
+            
+            // Line breaks
+            html = html.replace(/\n\n/g, '</p><p>');
+            html = html.replace(/\n/g, '<br>');
+            
+            // Paragraphs
+            html = '<p>' + html + '</p>';
+            
+            // Clean up
+            html = html.replace(/<p><\/p>/g, '');
+            html = html.replace(/<p>(<h[1-6]>)/g, '$1');
+            html = html.replace(/(<\/h[1-6]>)<\/p>/g, '$1');
+            
+            return html;
+        }
+
+        // Navigation Functions
+        function prevChapter() {
+            if (currentChapter > 1) {
+                openChapter(currentSection, currentChapter - 1);
+            }
+        }
+
+        function nextChapter() {
+            if (currentChapter < totalChapters[currentSection]) {
+                openChapter(currentSection, currentChapter + 1);
+            }
+        }
+
+        function updateNavButtons() {
+            const prevBtn = document.getElementById('btn-prev');
+            const nextBtn = document.getElementById('btn-next');
+            
+            prevBtn.disabled = currentChapter === 1;
+            nextBtn.disabled = currentChapter === totalChapters[currentSection];
+            
+            prevBtn.style.opacity = currentChapter === 1 ? '0.5' : '1';
+            nextBtn.style.opacity = currentChapter === totalChapters[currentSection] ? '0.5' : '1';
+        }
+
+        // Mark Page Complete
+        function markPageComplete() {
+            if (currentSection && currentChapter) {
+                const key = `history-${currentSection}-${currentChapter}`;
+                StorageManager.setData(key, true);
+                
+                // Update status indicator
+                const statusEl = document.getElementById(`status-${currentSection}-${currentChapter}`);
+                if (statusEl) {
+                    statusEl.textContent = '✓';
+                    statusEl.style.color = 'var(--success)';
+                }
+                
+                // Update progress
+                loadBookProgress();
+                
+                // Show toast
+                showToast('Chapter marked as complete!', 'success');
+            }
+        }
+
+        // Add Bookmark
+        function addBookmark() {
+            if (currentSection && currentChapter) {
+                const bookmarks = StorageManager.getData('bookmarks') || [];
+                const bookmark = {
+                    subject: 'history',
+                    section: currentSection,
+                    chapter: currentChapter,
+                    title: `${currentSection} - Chapter ${currentChapter}`,
+                    date: new Date().toISOString()
+                };
+                
+                // Check if already bookmarked
+                const exists = bookmarks.find(b => 
+                    b.subject === bookmark.subject && 
+                    b.section === bookmark.section && 
+                    b.chapter === bookmark.chapter
+                );
+                
+                if (!exists) {
+                    bookmarks.push(bookmark);
+                    StorageManager.setData('bookmarks', bookmarks);
+                    showToast('Bookmark added!', 'success');
+                } else {
+                    showToast('Already bookmarked!', 'warning');
+                }
+            }
+        }
+
+        // Load Book Progress
+        function loadBookProgress() {
+            let completed = 0;
+            let total = 0;
+            
+            Object.keys(totalChapters).forEach(section => {
+                for (let i = 1; i <= totalChapters[section]; i++) {
+                    total++;
+                    const key = `history-${section}-${i}`;
+                    if (StorageManager.getData(key)) {
+                        completed++;
+                        
+                        // Update status indicator
+                        const statusEl = document.getElementById(`status-${section}-${i}`);
+                        if (statusEl) {
+                            statusEl.textContent = '✓';
+                            statusEl.style.color = 'var(--success)';
+                        }
+                    }
+                }
+            });
+            
+            const percentage = Math.round((completed / total) * 100);
+            document.getElementById('book-progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-percent').textContent = percentage + '%';
+        }
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('book-sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Show Toast
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+

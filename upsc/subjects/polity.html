@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polity - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../index.html" class="nav-link">🏠 Home</a>
+                <a href="../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="history.html" class="nav-link">📜 History</a>
+                <a href="economics.html" class="nav-link">📊 Economics</a>
+                <a href="geography.html" class="nav-link">🌍 Geography</a>
+                <a href="polity.html" class="nav-link active">⚖️ Polity</a>
+                <a href="science.html" class="nav-link">🔬 Science</a>
+                <a href="../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="subject-header" style="background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);">
+        <div class="container">
+            <div class="subject-breadcrumb">
+                <a href="../index.html">Home</a> / Polity
+            </div>
+            <h1 class="subject-title">⚖️ Indian Polity & Constitution</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 10px; max-width: 600px;">
+                Indian Constitution, Governance, Political System, and Constitutional Bodies for UPSC Civil Services.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="margin-top: -40px;">
+        <div class="container">
+            <div class="content-box" style="background: linear-gradient(135deg, #e0e7ff, #6366f1); padding: 25px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Your Progress</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Keep track of your completion status</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div class="card-progress" style="width: 200px; height: 12px;">
+                            <div class="card-progress-bar" id="polity-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="polity-progress-text" style="font-weight: 700; font-size: 1.2rem;">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-tabs">
+                <button class="tab-btn active" data-tab="summary">📋 Summary</button>
+                <button class="tab-btn" data-tab="cheatsheet">⚡ Cheatsheet</button>
+                <button class="tab-btn" data-tab="details">📖 Detailed Notes</button>
+            </div>
+
+            <div class="content-section active" id="summary">
+                <div class="content-box">
+                    <h3>📋 Quick Summary</h3>
+                    <ul>
+                        <li><strong>Constitution:</strong> World's longest constitution, borrowed from various sources, 395 articles, 12 schedules</li>
+                        <li><strong>Executive:</strong> President, Vice-President, Prime Minister, Council of Ministers</li>
+                        <li><strong>Parliament:</strong> Lok Sabha, Rajya Sabha, Legislative process</li>
+                        <li><strong>Judiciary:</strong> Supreme Court, High Courts, Subordinate Courts</li>
+                        <li><strong>Federalism:</strong> Union, States, Union Territories, Centre-State relations</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4>📜 Constitution</h4>
+                        <p>Borrows, Features, Amendments, Schedules, Parts</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('polity', 'summary')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>🏛️ Government</h4>
+                        <p>Executive, Parliament, State Governments</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('polity', 'cheatsheet')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>⚖️ Judiciary & Bodies</h4>
+                        <p>Supreme Court, Election Commission, CAG, UPSC</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('polity', 'details')">Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="cheatsheet">
+                <div class="content-box">
+                    <h3>⚡ Important Points - Cheatsheet</h3>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">1</div>
+                        <div>
+                            <strong>Constitution Facts</strong>
+                            <p style="margin: 5px 0 0;">Adopted: January 26, 1950 | Articles: 448 | Schedules: 12 | Parts: 22</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">2</div>
+                        <div>
+                            <strong>Borrows from Other Countries</strong>
+                            <p style="margin: 5px 0 0;">US: Fundamental Rights, Judicial Review | UK: Parliamentary system, Cabinet | USSR: Fundamental duties | Germany: Emergency provisions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">3</div>
+                        <div>
+                            <strong>President of India</strong>
+                            <p style="margin: 5px 0 0;">Head of State | 5-year term | Indirectly elected | Qualifications: 35+ years, citizen, not holding office of profit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">4</div>
+                        <div>
+                            <strong>Parliament</strong>
+                            <p style="margin: 5px 0 0;">Supreme legislative body | Lok Sabha: 543 seats (5-year term) | Rajya Sabha: 245 seats (6-year term, 1/3 retire)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">5</div>
+                        <div>
+                            <strong>Important Constitutional Bodies</strong>
+                            <p style="margin: 5px 0 0;">Election Commission | UPSC | SPSC | CAG | Finance Commission | NCPCR</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">6</div>
+                        <div>
+                            <strong>Fundamental Rights (Part III)</strong>
+                            <p style="margin: 5px 0 0;">Right to Equality | Right to Freedom | Right against Exploitation | Right to Freedom of Religion | Cultural & Educational Rights | Right to Constitutional Remedies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="details">
+                <div class="content-box">
+                    <h3>📖 Detailed Notes</h3>
+                    
+                    <h4 style="margin: 20px 0 15px; color: var(--primary);">Indian Constitution - Key Features</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Written Constitution:</strong> Drafted by Constituent Assembly (1946-1949)</li>
+                            <li><strong>Borrows from multiple countries:</strong> US, UK, Ireland, USSR, Canada, Australia</li>
+                            <li><strong>Single Constitution:</strong> For both Centre and States</li>
+                            <li><strong>Fundamental Rights:</strong> Justiciable, can be enforced through courts</li>
+                            <li><strong>Directive Principles:</strong> Non-justiciable, moral obligations of state</li>
+                            <li><strong>Fundamental Duties:</strong> Added by 42nd Amendment (1976)</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Parliamentary System</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Lok Sabha:</strong> Lower house, direct elections, speaker presides</li>
+                            <li><strong>Rajya Sabha:</strong> Upper house, indirect elections, Vice-President is chairman</li>
+                            <li><strong>Legislative Process:</strong> Bill → Introduction → Passage → Presidential Assent → Law</li>
+                            <li><strong>Money Bill:</strong> Originate in Lok Sabha, Rajya Sabha has limited role</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Judiciary</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Supreme Court:</strong> 34 judges (including CJI), Chief Justice appointed by President</li>
+                            <li><strong>High Courts:</strong> One per state, judges appointed by President</li>
+                            <li><strong>Public Interest Litigation (PIL):</strong> Allows any person to approach Supreme Court</li>
+                            <li><strong>Judicial Review:</strong> Power to strike down unconstitutional laws</li>
+                            <li><strong>Basic Structure Doctrine:</strong> Kesavananda Bharati case (1973)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 40px;">
+                <h3>✅ Study Checklist</h3>
+                <div class="checklist" data-subject="polity">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('polity', 0)">
+                        <span>Study Constitution features and borrows</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('polity', 1)">
+                        <span>Learn about President, PM, and Council of Ministers</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('polity', 2)">
+                        <span>Understand Parliament and legislative process</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('polity', 3)">
+                        <span>Review Supreme Court and judicial system</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('polity', 4)">
+                        <span>Memorize constitutional bodies and their functions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../dashboard.html">Dashboard</a>
+                    <a href="../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initChecklists();
+            loadProgress();
+        });
+
+        function loadProgress() {
+            const subjectProgress = StorageManager.getSubjectProgress('polity');
+            const progressBar = document.getElementById('polity-progress-bar');
+            const progressText = document.getElementById('polity-progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = subjectProgress + '%';
+            }
+            if (progressText) {
+                progressText.textContent = subjectProgress + '%';
+            }
+            
+            StorageManager.saveLastVisitedPage(window.location.href, document.title);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC Study Portal - Your Path to Success</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="index.html" class="nav-link active">🏠 Home</a>
+                <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="subjects/history.html" class="nav-link">📜 History</a>
+                <a href="subjects/economics.html" class="nav-link">📊 Economics</a>
+                <a href="subjects/geography.html" class="nav-link">🌍 Geography</a>
+                <a href="subjects/polity.html" class="nav-link">⚖️ Polity</a>
+                <a href="subjects/science.html" class="nav-link">🔬 Science</a>
+                <a href="contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="btn-icon" title="Notifications">🔔</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Last Visited Notification -->
+    <div class="last-visited" id="last-visited-notification" style="display: none; max-width: 1400px; margin: 20px auto; padding: 0 20px;">
+        <div class="last-visited-icon">📖</div>
+        <div class="last-visited-info">
+            <h4>Continue where you left off</h4>
+            <p id="last-visited-title">Loading...</p>
+        </div>
+        <a href="#" class="btn btn-primary" id="last-visited-btn">Continue</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Master Your UPSC Preparation</h1>
+            <p>Your comprehensive study companion with progress tracking, smart reminders, and beautifully organized content across all subjects.</p>
+            
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                <a href="dashboard.html" class="btn btn-primary">📊 View Dashboard</a>
+                <a href="#subjects" class="btn btn-secondary">📚 Browse Subjects</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="total-pages">0</div>
+                    <div class="stat-label">Pages Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="study-streak">0</div>
+                    <div class="stat-label">Day Streak 🔥</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="overall-progress">0%</div>
+                    <div class="stat-label">Overall Progress</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="subjects-count">7</div>
+                    <div class="stat-label">Subjects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats Section -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="dashboard-grid" style="margin-bottom: 0;">
+                <div class="dashboard-card">
+                    <h4>📖 Today's Progress</h4>
+                    <div class="number" id="today-progress">0/3</div>
+                    <div class="trend">Daily goals</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>🔥 Current Streak</h4>
+                    <div class="number" id="streak-display">0 days</div>
+                    <div class="trend">Keep it up!</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>✅ Completed</h4>
+                    <div class="number" id="completed-subjects">0/7</div>
+                    <div class="trend">Subjects</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>🎯 Accuracy</h4>
+                    <div class="number">85%</div>
+                    <div class="trend">+5% this week</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="section" id="subjects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📚 Subject Overview</h2>
+                <a href="dashboard.html" class="btn btn-secondary">View Full Dashboard →</a>
+            </div>
+
+            <div class="grid grid-3">
+            <!-- History Card -->
+                <div class="card" onclick="window.location.href='subjects/history/index.html'" id="card-history">
+                    <div class="card-icon history">📜</div>
+                    <h3>History</h3>
+                    <p>Ancient, Medieval, Modern India & World History with detailed notes and quick revision sheets.</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar" id="progress-history" style="width: 0%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span class="progress-text" id="text-history">0/10 pages</span>
+                        <span>📜 Ancient → Modern</span>
+                    </div>
+                </div>
+
+                <!-- Economics Card -->
+                <div class="card" onclick="window.location.href='subjects/economics/index.html'" id="card-economics">
+                    <div class="card-icon economics">📊</div>
+                    <h3>Economics</h3>
+                    <p>Indian Economy, Economic Development, International Trade, and Financial Markets.</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar" id="progress-economics" style="width: 0%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span class="progress-text" id="text-economics">0/10 pages</span>
+                        <span>📊 Macro → Micro</span>
+                    </div>
+                </div>
+
+                <!-- Geography Card -->
+                <div class="card" onclick="window.location.href='subjects/geography/index.html'" id="card-geography">
+                    <div class="card-icon geography">🌍</div>
+                    <h3>Geography</h3>
+                    <p>Physical Geography, Indian Geography, Environmental Ecology, and Disaster Management.</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar" id="progress-geography" style="width: 0%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span class="progress-text" id="text-geography">0/10 pages</span>
+                        <span>🌍 Physical → Human</span>
+                    </div>
+                </div>
+
+                <!-- Polity Card -->
+                <div class="card" onclick="window.location.href='subjects/polity/index.html'" id="card-polity">
+                    <div class="card-icon polity">⚖️</div>
+                    <h3>Polity</h3>
+                    <p>Indian Constitution, Governance, Political System, Rights, and International Relations.</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar" id="progress-polity" style="width: 0%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span class="progress-text" id="text-polity">0/10 pages</span>
+                        <span>⚖️ Constitution</span>
+                    </div>
+                </div>
+
+                <!-- Science & Tech Card -->
+                <div class="card" onclick="window.location.href='subjects/science/index.html'" id="card-science">
+                    <div class="card-icon science">🔬</div>
+                    <h3>Science & Tech</h3>
+                    <p>Science & Technology developments, Environmental Science, and Current Innovations.</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar" id="progress-science" style="width: 0%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span class="progress-text" id="text-science">0/10 pages</span>
+                        <span>🔬 Bio → Tech</span>
+                    </div>
+                </div>
+
+                <!-- Environment Card -->
+                <div class="card" onclick="window.location.href='subjects/environment/index.html'" id="card-environment">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #d1fae5, #22c55e);">🌿</div>
+                    <h3>Environment</h3>
+                    <p>Biodiversity, Climate Change, Environmental Pollution, and Conservation efforts.</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar" id="progress-environment" style="width: 0%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span class="progress-text" id="text-environment">0/10 pages</span>
+                        <span>🌿 Ecology</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 50px;">✨ Smart Features</h2>
+            
+            <div class="grid grid-4">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📊</div>
+                    <h4>Progress Tracking</h4>
+                    <p style="font-size: 0.9rem;">Visual graphs and charts to track your daily, weekly, and monthly progress.</p>
+                </div>
+                
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🔥</div>
+                    <h4>Study Streak</h4>
+                    <p style="font-size: 0.9rem;">Build momentum with daily study goals and maintain your streak.</p>
+                </div>
+                
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📍</div>
+                    <h4>Resume Where Left</h4>
+                    <p style="font-size: 0.9rem;">Smart reminders to continue exactly where you left off.</p>
+                </div>
+                
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📝</div>
+                    <h4>Cheatsheets</h4>
+                    <p style="font-size: 0.9rem;">Quick revision notes and important points for last minute prep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Activity Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📈 Your Progress Activity</h2>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3 class="chart-title">Weekly Study Activity</h3>
+                    <select style="padding: 8px 15px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-primary);">
+                        <option>This Week</option>
+                        <option>Last Week</option>
+                        <option>This Month</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper" style="height: 250px;">
+                    <canvas id="home-weekly-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved. Keep studying! 📚
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize home page specific features
+        document.addEventListener('DOMContentLoaded', function() {
+            updateHomeStats();
+            updateSubjectCards();
+            initHomeChart();
+        });
+
+        function updateHomeStats() {
+            const progress = StorageManager.getProgress();
+            const streak = StorageManager.getStreak();
+            
+            let totalCompleted = 0;
+            let totalPages = 0;
+            let completedSubjects = 0;
+            
+            Object.values(progress).forEach(subject => {
+                totalCompleted += subject.completedPages;
+                totalPages += subject.totalPages;
+                if (subject.completedPages >= subject.totalPages) {
+                    completedSubjects++;
+                }
+            });
+            
+            // Update hero stats
+            document.getElementById('total-pages').textContent = totalCompleted;
+            document.getElementById('study-streak').textContent = streak.currentStreak;
+            document.getElementById('overall-progress').textContent = 
+                totalPages > 0 ? Math.round((totalCompleted / totalPages) * 100) + '%' : '0%';
+            
+            // Update quick stats
+            document.getElementById('streak-display').textContent = streak.currentStreak + ' days';
+            document.getElementById('completed-subjects').textContent = completedSubjects + '/7';
+            
+            // Daily goals
+            const dailyGoals = StorageManager.getDailyGoals();
+            const completedGoals = dailyGoals.goals.filter(g => g.completed).length;
+            document.getElementById('today-progress').textContent = completedGoals + '/3';
+        }
+
+        function updateSubjectCards() {
+            const progress = StorageManager.getProgress();
+            
+            Object.entries(progress).forEach(([key, subject]) => {
+                const card = document.getElementById(`card-${key}`);
+                if (card) {
+                    const progressBar = document.getElementById(`progress-${key}`);
+                    const progressText = document.getElementById(`text-${key}`);
+                    
+                    if (progressBar) {
+                        const percentage = Math.round((subject.completedPages / subject.totalPages) * 100);
+                        progressBar.style.width = percentage + '%';
+                    }
+                    
+                    if (progressText) {
+                        progressText.textContent = `${subject.completedPages}/${subject.totalPages} pages`;
+                    }
+                }
+            });
+        }
+
+        function initHomeChart() {
+            const ctx = document.getElementById('home-weekly-chart');
+            if (!ctx) return;
+            
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const data = [3, 5, 4, 6, 2, 4, 0];
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Pages Read',
+                        data: data,
+                        backgroundColor: data.map(v => v > 0 ? '#2563eb' : '#e2e8f0'),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true, grid: { color: '#e2e8f0' } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

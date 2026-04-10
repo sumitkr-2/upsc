@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geography - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../index.html" class="nav-link">🏠 Home</a>
+                <a href="../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="history.html" class="nav-link">📜 History</a>
+                <a href="economics.html" class="nav-link">📊 Economics</a>
+                <a href="geography.html" class="nav-link active">🌍 Geography</a>
+                <a href="polity.html" class="nav-link">⚖️ Polity</a>
+                <a href="science.html" class="nav-link">🔬 Science</a>
+                <a href="../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="subject-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);">
+        <div class="container">
+            <div class="subject-breadcrumb">
+                <a href="../index.html">Home</a> / Geography
+            </div>
+            <h1 class="subject-title">🌍 Indian Geography</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 10px; max-width: 600px;">
+                Physical Geography, Indian Geography, Environmental Ecology, and Disaster Management for UPSC.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="margin-top: -40px;">
+        <div class="container">
+            <div class="content-box" style="background: linear-gradient(135deg, #dbeafe, #3b82f6); padding: 25px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Your Progress</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Keep track of your completion status</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div class="card-progress" style="width: 200px; height: 12px;">
+                            <div class="card-progress-bar" id="geography-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="geography-progress-text" style="font-weight: 700; font-size: 1.2rem;">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-tabs">
+                <button class="tab-btn active" data-tab="summary">📋 Summary</button>
+                <button class="tab-btn" data-tab="cheatsheet">⚡ Cheatsheet</button>
+                <button class="tab-btn" data-tab="details">📖 Detailed Notes</button>
+            </div>
+
+            <div class="content-section active" id="summary">
+                <div class="content-box">
+                    <h3>📋 Quick Summary</h3>
+                    <ul>
+                        <li><strong>Physical Geography:</strong> Mountains, Rivers, Plateaus, Plains, Climate, Soils</li>
+                        <li><strong>Indian Geography:</strong> States, Union Territories, Rivers, Climate zones</li>
+                        <li><strong>Environmental Ecology:</strong> Biodiversity, Ecosystems, Climate Change</li>
+                        <li><strong>Disaster Management:</strong> Earthquakes, Floods, Cyclones, Droughts</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4>⛰️ Physical Geography</h4>
+                        <p>Himalayas, Indo-Gangetic Plains, Peninsular Plateau, Coastal Plains</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('geography', 'summary')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>🗺️ Indian Geography</h4>
+                        <p>States, Rivers, Climate, Resources, Agriculture patterns</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('geography', 'cheatsheet')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>🌿 Environment & Ecology</h4>
+                        <p>Biodiversity, Conservation, Climate Change, Disaster Management</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('geography', 'details')">Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="cheatsheet">
+                <div class="content-box">
+                    <h3>⚡ Important Points - Cheatsheet</h3>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">1</div>
+                        <div>
+                            <strong>Major Mountain Ranges</strong>
+                            <p style="margin: 5px 0 0;">Himalayas (Karakoram, Zanskar, Ladakh) | Western Ghats | Eastern Ghats | Aravalli</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">2</div>
+                        <div>
+                            <strong>Major Rivers</strong>
+                            <p style="margin: 5px 0 0;">Ganga System: Ganga, Yamuna, Ghaghara | Brahmaputra | Indus | Godavari | Krishna | Mahanadi | Narmada | Tapi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">3</div>
+                        <div>
+                            <strong>Indian Climate Types</strong>
+                            <p style="margin: 5px 0 0;">Tropical Monsoon (most of India) | Tropical Dry (Rajasthan) | Humid Subtropical (Northeast) | Mountain (Himalayas)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">4</div>
+                        <div>
+                            <strong>Major Crops</strong>
+                            <p style="margin: 5px 0 0;">Kharif: Rice, Jowar, Bajra, Cotton | Rabi: Wheat, Barley, Mustard | Zaid: Fruits, Vegetables</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">5</div>
+                        <div>
+                            <strong>National Parks & Sanctuaries</strong>
+                            <p style="margin: 5px 0 0;">Project Tiger reserves | Kaziranga (One-horned rhino) | Sundarbans (Bengal tiger) | Jim Corbett</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">6</div>
+                        <div>
+                            <strong>Disaster Prone Areas</strong>
+                            <p style="margin: 5px 0 0;">Earthquake: Himalayan region, Gujarat | Floods: Ganga-Brahmaputra basin | Cyclones: East coast | Drought: Rajasthan, Vidarbha</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="details">
+                <div class="content-box">
+                    <h3>📖 Detailed Notes</h3>
+                    
+                    <h4 style="margin: 20px 0 15px; color: var(--primary);">Physical Divisions of India</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Himalayan Mountains:</strong> Young fold mountains, snow-covered, source of rivers</li>
+                            <li><strong>Indo-Gangetic Plains:</strong> Alluvial soil, most fertile, densely populated</li>
+                            <li><strong>Peninsular Plateau:</strong> Old crystalline rocks, rich minerals, black soil (Deccan Trap)</li>
+                            <li><strong>Coastal Plains:</strong> Eastern (Coromandel) and Western (Konkan, Malabar)</li>
+                            <li><strong>Thar Desert:</strong> Hot desert, low rainfall, wind-formed dunes</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Indian Rivers</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Himalayan Rivers:</strong> Ganga, Brahmaputra, Indus - perennial rivers, glacial source</li>
+                            <li><strong>Peninsular Rivers:</strong> Godavari, Krishna, Mahanadi, Cauvery - seasonal, monsoon-fed</li>
+                            <li><strong>Coastal Rivers:</strong> Narmada, Tapi (flow west into Arabian Sea)</li>
+                            <li><strong>Inter-state River Disputes:</strong> Cauvery water dispute, Krishna-Godavari water disputes</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Climate & Monsoon</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Southwest Monsoon:</strong> June-September, brings most rainfall</li>
+                            <li><strong>Northeast Monsoon:</strong> October-December, affects East coast</li>
+                            <li><strong>El Niño:</strong> Warm ocean current, causes drought in India</li>
+                            <li><strong>La Niña:</strong> Cool ocean current, causes heavy rainfall</li>
+                            <li><strong>Jet Streams:</strong> Westerly jet stream affects Indian monsoon</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 40px;">
+                <h3>✅ Study Checklist</h3>
+                <div class="checklist" data-subject="geography">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('geography', 0)">
+                        <span>Learn physical divisions of India</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('geography', 1)">
+                        <span>Study major rivers and their basins</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('geography', 2)">
+                        <span>Understand monsoon patterns and climate zones</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('geography', 3)">
+                        <span>Review soil types and agricultural patterns</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('geography', 4)">
+                        <span>Study biodiversity and conservation efforts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../dashboard.html">Dashboard</a>
+                    <a href="../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initChecklists();
+            loadProgress();
+        });
+
+        function loadProgress() {
+            const subjectProgress = StorageManager.getSubjectProgress('geography');
+            const progressBar = document.getElementById('geography-progress-bar');
+            const progressText = document.getElementById('geography-progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = subjectProgress + '%';
+            }
+            if (progressText) {
+                progressText.textContent = subjectProgress + '%';
+            }
+            
+            StorageManager.saveLastVisitedPage(window.location.href, document.title);
+        }
+    </script>
+</body>
+</html>
+

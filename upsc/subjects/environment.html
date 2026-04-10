@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environment - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../index.html" class="nav-link">🏠 Home</a>
+                <a href="../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="history.html" class="nav-link">📜 History</a>
+                <a href="economics.html" class="nav-link">📊 Economics</a>
+                <a href="geography.html" class="nav-link">🌍 Geography</a>
+                <a href="polity.html" class="nav-link">⚖️ Polity</a>
+                <a href="science.html" class="nav-link">🔬 Science</a>
+                <a href="../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="subject-header" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+        <div class="container">
+            <div class="subject-breadcrumb">
+                <a href="../index.html">Home</a> / Environment
+            </div>
+            <h1 class="subject-title">🌿 Environment & Ecology</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 10px; max-width: 600px;">
+                Biodiversity, Climate Change, Environmental Pollution, and Conservation efforts for UPSC.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="margin-top: -40px;">
+        <div class="container">
+            <div class="content-box" style="background: linear-gradient(135deg, #d1fae5, #22c55e); padding: 25px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Your Progress</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Keep track of your completion status</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div class="card-progress" style="width: 200px; height: 12px;">
+                            <div class="card-progress-bar" id="environment-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="environment-progress-text" style="font-weight: 700; font-size: 1.2rem;">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-tabs">
+                <button class="tab-btn active" data-tab="summary">📋 Summary</button>
+                <button class="tab-btn" data-tab="cheatsheet">⚡ Cheatsheet</button>
+                <button class="tab-btn" data-tab="details">📖 Detailed Notes</button>
+            </div>
+
+            <div class="content-section active" id="summary">
+                <div class="content-box">
+                    <h3>📋 Quick Summary</h3>
+                    <ul>
+                        <li><strong>Biodiversity:</strong> Species richness, hotspots, endemic species, wildlife conservation</li>
+                        <li><strong>Ecosystems:</strong> Forest, aquatic, grassland, desert ecosystems</li>
+                        <li><strong>Climate Change:</strong> Global warming, greenhouse gases, Paris Agreement, IPCC</li>
+                        <li><strong>Pollution:</strong> Air, water, soil, noise, plastic pollution</li>
+                        <li><strong>Conservation:</strong> National Parks, Wildlife Sanctuaries, Project Tiger, Project Elephant</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4>🦁 Wildlife</h4>
+                        <p>Biodiversity, Endangered Species, Conservation Projects</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('environment', 'summary')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>🌡️ Climate Change</h4>
+                        <p>Global Warming, GHG, Paris Agreement, India commitments</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('environment', 'cheatsheet')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>♻️ Pollution</h4>
+                        <p>Air, Water, Soil, Plastic, Solid Waste Management</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('environment', 'details')">Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="cheatsheet">
+                <div class="content-box">
+                    <h3>⚡ Important Points - Cheatsheet</h3>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">1</div>
+                        <div>
+                            <strong>Biodiversity Hotspots</strong>
+                            <p style="margin: 5px 0 0;">Western Ghats (8th hotspot) | Eastern Himalayas | Sundarbans | Indo-Burma region</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">2</div>
+                        <div>
+                            <strong>Conservation Projects</strong>
+                            <p style="margin: 5px 0 0;">Project Tiger (1973) | Project Elephant (1992) | Snow Leopard Project | Rhino Vision 2020</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">3</div>
+                        <div>
+                            <strong>International Agreements</strong>
+                            <p style="margin: 5px 0 0;">Paris Agreement (2015) | Kyoto Protocol | CBD (Convention on Biological Diversity) | CITES</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">4</div>
+                        <div>
+                            <strong>India's Climate Commitments</strong>
+                            <p style="margin: 5px 0 0;">Net Zero by 2070 | 50% Renewable Energy by 2030 | Reduce emission intensity by 45%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">5</div>
+                        <div>
+                            <strong>Environmental Laws</strong>
+                            <p style="margin: 5px 0 0;">Environment Protection Act (1986) | Wildlife Protection Act (1972) | Forest Conservation Act (1980) | Air/Water Act</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">6</div>
+                        <div>
+                            <strong>Important Institutions</strong>
+                            <p style="margin: 5px 0 0;">MoEFCC | CPCB | SPCB | NIAP | Wildlife Institute of India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="details">
+                <div class="content-box">
+                    <h3>📖 Detailed Notes</h3>
+                    
+                    <h4 style="margin: 20px 0 15px; color: var(--primary);">Biodiversity Conservation</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Biodiversity Hotspots:</strong> 36 global hotspots, 4 in India</li>
+                            <li><strong>Endangered Species:</strong> Bengal Tiger, One-horned Rhinoceros, Asiatic Lion, Snow Leopard</li>
+                            <li><strong>Protected Areas:</strong> 104 National Parks, 566 Wildlife Sanctuaries, 18 Bio-reserves (UNESCO)</li>
+                            <li><strong>Project Tiger:</strong> 54 tiger reserves covering 75,000+ sq km</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Climate Change</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Causes:</strong> Greenhouse gases (CO2, CH4, N2O), deforestation, industrialization</li>
+                            <li><strong>Effects:</strong> Sea-level rise, extreme weather, glacial melt, crop pattern changes</li>
+                            <li><strong>India's NDC:</strong> Reduce GDP emission intensity 45% by 2030 (from 2005 levels)</li>
+                            <li><strong>Panchamrit:</strong> 500GW non-fossil capacity, 50% renewable energy, 1B ton CO2 reduction</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Environmental Pollution</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>Air Pollution:</strong> PM2.5, PM10, NOx, SO2, VOCs | AQI categories</li>
+                            <li><strong>Water Pollution:</strong> BOD, COD, industrial effluents, sewage</li>
+                            <li><strong>Solid Waste:</strong> 62 million tonnes/year | Plastic waste: 15-20% of total waste</li>
+                            <li><strong>Solutions:</strong> Swachh Bharat, EPR, Circular economy, Waste-to-energy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 40px;">
+                <h3>✅ Study Checklist</h3>
+                <div class="checklist" data-subject="environment">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('environment', 0)">
+                        <span>Study biodiversity hotspots in India</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('environment', 1)">
+                        <span>Learn about wildlife conservation projects</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('environment', 2)">
+                        <span>Understand climate change causes and effects</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('environment', 3)">
+                        <span>Review international environmental agreements</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('environment', 4)">
+                        <span>Study pollution types and control measures</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../dashboard.html">Dashboard</a>
+                    <a href="../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initChecklists();
+            loadProgress();
+        });
+
+        function loadProgress() {
+            const subjectProgress = StorageManager.getSubjectProgress('environment');
+            const progressBar = document.getElementById('environment-progress-bar');
+            const progressText = document.getElementById('environment-progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = subjectProgress + '%';
+            }
+            if (progressText) {
+                progressText.textContent = subjectProgress + '%';
+            }
+            
+            StorageManager.saveLastVisitedPage(window.location.href, document.title);
+        }
+    </script>
+</body>
+</html>
+

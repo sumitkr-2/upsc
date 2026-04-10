@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science & Technology - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../index.html" class="nav-link">🏠 Home</a>
+                <a href="../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="history.html" class="nav-link">📜 History</a>
+                <a href="economics.html" class="nav-link">📊 Economics</a>
+                <a href="geography.html" class="nav-link">🌍 Geography</a>
+                <a href="polity.html" class="nav-link">⚖️ Polity</a>
+                <a href="science.html" class="nav-link active">🔬 Science</a>
+                <a href="../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="subject-header" style="background: linear-gradient(135deg, #be185d 0%, #9d174d 100%);">
+        <div class="container">
+            <div class="subject-breadcrumb">
+                <a href="../index.html">Home</a> / Science & Technology
+            </div>
+            <h1 class="subject-title">🔬 Science & Technology</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 10px; max-width: 600px;">
+                Science & Technology developments, Environmental Science, and Current Innovations for UPSC.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="margin-top: -40px;">
+        <div class="container">
+            <div class="content-box" style="background: linear-gradient(135deg, #fce7f3, #ec4899); padding: 25px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Your Progress</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Keep track of your completion status</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div class="card-progress" style="width: 200px; height: 12px;">
+                            <div class="card-progress-bar" id="science-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="science-progress-text" style="font-weight: 700; font-size: 1.2rem;">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-tabs">
+                <button class="tab-btn active" data-tab="summary">📋 Summary</button>
+                <button class="tab-btn" data-tab="cheatsheet">⚡ Cheatsheet</button>
+                <button class="tab-btn" data-tab="details">📖 Detailed Notes</button>
+            </div>
+
+            <div class="content-section active" id="summary">
+                <div class="content-box">
+                    <h3>📋 Quick Summary</h3>
+                    <ul>
+                        <li><strong>Physics:</strong> Relativity, Quantum Mechanics, Nuclear Physics, Space Technology</li>
+                        <li><strong>Chemistry:</strong> Organic, Inorganic, Physical, Materials Science</li>
+                        <li><strong>Biology:</strong> Genetics, Biotechnology, Microbiology, Human Health</li>
+                        <li><strong>IT & Computers:</strong> AI, Machine Learning, Cyber Security, Data Science</li>
+                        <li><strong>Space:</strong> ISRO, Chandrayaan, Mangalyaan, Gaganyaan</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4>🧬 Biology & Health</h4>
+                        <p>Genetics, Biotechnology, Human Health, Diseases</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('science', 'summary')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>💻 Technology</h4>
+                        <p>AI, Computing, Space, Defense Technology</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('science', 'cheatsheet')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>🔬 Physics & Chemistry</h4>
+                        <p>Modern Physics, Materials, Energy Sources</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('science', 'details')">Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="cheatsheet">
+                <div class="content-box">
+                    <h3>⚡ Important Points - Cheatsheet</h3>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">1</div>
+                        <div>
+                            <strong>ISRO Achievements</strong>
+                            <p style="margin: 5px 0 0;">Chandrayaan-3 (2023): First country to land near lunar south pole | Mangalyaan (2014): First attempt success | PSLV: 50+ missions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">2</div>
+                        <div>
+                            <strong>Defence Technology</strong>
+                            <p style="margin: 5px 0 0;">Agni Series: 7000km range | BrahMos: Supersonic cruise missile | Tejas: Light combat aircraft | INS Vikrant: Aircraft carrier</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">3</div>
+                        <div>
+                            <strong>Quantum Technologies</strong>
+                            <p style="margin: 5px 0 0;">Quantum Computing | Quantum Cryptography | Quantum Sensing | National Quantum Mission</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">4</div>
+                        <div>
+                            <strong>Artificial Intelligence</strong>
+                            <p style="margin: 5px 0 0;">Machine Learning | Deep Learning | Neural Networks | NLP | Computer Vision</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">5</div>
+                        <div>
+                            <strong>Biotechnology</strong>
+                            <p style="margin: 5px 0 0;">CRISPR-Cas9 | Gene Editing | Stem Cells | Biofuels | Bioplastics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">6</div>
+                        <div>
+                            <strong>Renewable Energy</strong>
+                            <p style="margin: 5px 0 0;">Solar Power: National Solar Mission | Wind Power | Nuclear: Thorium-based reactors | Hydrogen Mission</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="details">
+                <div class="content-box">
+                    <h3>📖 Detailed Notes</h3>
+                    
+                    <h4 style="margin: 20px 0 15px; color: var(--primary);">Indian Space Program</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>ISRO:</strong> Indian Space Research Organisation, founded by Dr. Vikram Sarabhai (1969)</li>
+                            <li><strong>Chandrayaan-1:</strong> First Indian lunar probe (2008), discovered water molecules on Moon</li>
+                            <li><strong>Mars Orbiter Mission (Mangalyaan):</strong> First successful Mars mission by any nation on first attempt (2014)</li>
+                            <li><strong>Gaganyaan:</strong> Planned Indian crewed orbital spacecraft (2025 target)</li>
+                            <li><strong>Satellite Navigation:</strong> NavIC (Navigation with Indian Constellation)</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Defence Research</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>DRDO:</strong> Defence Research and Development Organisation</li>
+                            <li><strong>Agni Missiles:</strong> Range from 700km (Agni-1) to 5000km+ (Agni-5)</li>
+                            <li><strong>BrahMos:</strong> World's fastest supersonic cruise missile (Mach 2.8)</li>
+                            <li><strong>Tejas:</strong> Light Combat Aircraft, Make in India flagship</li>
+                            <li><strong>INS Vikrant:</strong> India's first indigenous aircraft carrier (2022)</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Emerging Technologies</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li><strong>5G Technology:</strong> High-speed wireless, IoT applications</li>
+                            <li><strong>Blockchain:</strong> Decentralized ledgers, cryptocurrency regulation</li>
+                            <li><strong>Electric Vehicles:</strong> FAME India scheme, battery technology</li>
+                            <li><strong>Superconductors:</strong> Room temperature discoveries, applications</li>
+                            <li><strong>CRISPR:</strong> Gene editing technology for disease treatment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 40px;">
+                <h3>✅ Study Checklist</h3>
+                <div class="checklist" data-subject="science">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('science', 0)">
+                        <span>Study ISRO achievements and space missions</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('science', 1)">
+                        <span>Learn about India's defense technology</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('science', 2)">
+                        <span>Understand AI, ML and emerging technologies</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('science', 3)">
+                        <span>Review biotechnology and genetics updates</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('science', 4)">
+                        <span>Study renewable energy initiatives</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../dashboard.html">Dashboard</a>
+                    <a href="../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initChecklists();
+            loadProgress();
+        });
+
+        function loadProgress() {
+            const subjectProgress = StorageManager.getSubjectProgress('science');
+            const progressBar = document.getElementById('science-progress-bar');
+            const progressText = document.getElementById('science-progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = subjectProgress + '%';
+            }
+            if (progressText) {
+                progressText.textContent = subjectProgress + '%';
+            }
+            
+            StorageManager.saveLastVisitedPage(window.location.href, document.title);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economics Book - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../../index.html" class="nav-link">🏠 Home</a>
+                <a href="../../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="../history/index.html" class="nav-link">📜 History</a>
+                <a href="index.html" class="nav-link active">📊 Economics</a>
+                <a href="../geography/index.html" class="nav-link">🌍 Geography</a>
+                <a href="../polity/index.html" class="nav-link">⚖️ Polity</a>
+                <a href="../science/index.html" class="nav-link">🔬 Science</a>
+                <a href="../../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Book Navigation Sidebar -->
+    <aside class="book-sidebar" id="book-sidebar">
+        <div class="sidebar-header">
+            <h3>📊 Economics Book</h3>
+            <button class="sidebar-close" onclick="toggleSidebar()">×</button>
+        </div>
+        
+        <div class="book-tabs">
+            <button class="book-tab active" data-book="basics">Basics</button>
+            <button class="book-tab" data-book="indian">Indian</button>
+            <button class="book-tab" data-book="global">Global</button>
+        </div>
+
+        <!-- Basics Chapters -->
+        <div class="chapter-list active" id="list-basics">
+            <div class="chapter-item" onclick="openChapter('basics', 1)">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">Microeconomics</span>
+                <span class="chapter-status" id="status-basics-1">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('basics', 2)">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">Macroeconomics</span>
+                <span class="chapter-status" id="status-basics-2">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('basics', 3)">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">Money & Banking</span>
+                <span class="chapter-status" id="status-basics-3">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('basics', 4)">
+                <span class="chapter-number">4</span>
+                <span class="chapter-title">Public Finance</span>
+                <span class="chapter-status" id="status-basics-4">○</span>
+            </div>
+        </div>
+
+        <!-- Indian Economy Chapters -->
+        <div class="chapter-list" id="list-indian">
+            <div class="chapter-item" onclick="openChapter('indian', 1)">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">Five Year Plans</span>
+                <span class="chapter-status" id="status-indian-1">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('indian', 2)">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">Economic Reforms</span>
+                <span class="chapter-status" id="status-indian-2">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('indian', 3)">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">GST & Taxation</span>
+                <span class="chapter-status" id="status-indian-3">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('indian', 4)">
+                <span class="chapter-number">4</span>
+                <span class="chapter-title">Agriculture Sector</span>
+                <span class="chapter-status" id="status-indian-4">○</span>
+            </div>
+        </div>
+
+        <!-- Global Economy Chapters -->
+        <div class="chapter-list" id="list-global">
+            <div class="chapter-item" onclick="openChapter('global', 1)">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">International Trade</span>
+                <span class="chapter-status" id="status-global-1">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('global', 2)">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">WTO & Organizations</span>
+                <span class="chapter-status" id="status-global-2">○</span>
+            </div>
+            <div class="chapter-item" onclick="openChapter('global', 3)">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">Banking & Finance</span>
+                <span class="chapter-status" id="status-global-3">○</span>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="book-progress">
+                <span>Progress</span>
+                <div class="progress-bar-small">
+                    <div class="progress-fill" id="book-progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="progress-percent">0%</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toggle Sidebar Button -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">📑</button>
+
+    <!-- Main Content Area -->
+    <main class="book-main">
+        <!-- Welcome Screen -->
+        <section class="book-welcome" id="welcome-screen">
+            <div class="welcome-content">
+                <div class="welcome-icon">📊</div>
+                <h1>Economics Book</h1>
+                <p>A comprehensive guide to Indian and World Economy for UPSC Civil Services Examination</p>
+                
+                <div class="book-parts">
+                    <div class="book-part" onclick="openChapter('basics', 1)">
+                        <div class="part-icon">📐</div>
+                        <h3>Economic Basics</h3>
+                        <p>Micro, Macro, Money & Banking</p>
+                        <span class="part-chapters">4 Chapters</span>
+                    </div>
+                    <div class="book-part" onclick="openChapter('indian', 1)">
+                        <div class="part-icon">🇮🇳</div>
+                        <h3>Indian Economy</h3>
+                        <p>Planning, Reforms, GST, Agriculture</p>
+                        <span class="part-chapters">4 Chapters</span>
+                    </div>
+                    <div class="book-part" onclick="openChapter('global', 1)">
+                        <div class="part-icon">🌐</div>
+                        <h3>Global Economy</h3>
+                        <p>Trade, WTO, International Finance</p>
+                        <span class="part-chapters">3 Chapters</span>
+                    </div>
+                </div>
+
+                <div class="quick-links">
+                    <h3>Quick Access</h3>
+                    <a href="cheatsheet.html" class="quick-link">⚡ Cheatsheet</a>
+                    <a href="summary.html" class="quick-link">📋 Summary</a>
+                    <a href="details.html" class="quick-link">📖 Detailed Notes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Reading Screen -->
+        <section class="chapter-reading" id="chapter-screen" style="display: none;">
+            <div class="chapter-nav-top">
+                <button class="chapter-nav-btn" onclick="closeChapter()">← Back to Book</button>
+                <div class="chapter-info">
+                    <span id="current-section">Economics</span>
+                    <span class="separator">|</span>
+                    <span id="current-chapter">Chapter 1</span>
+                </div>
+            </div>
+
+            <div class="chapter-content" id="chapter-content">
+                <div class="chapter-header">
+                    <h1 id="chapter-title">Chapter 1: Loading...</h1>
+                </div>
+                <div class="chapter-body">
+                    <p>Loading chapter content...</p>
+                    <p><em>Create the file: <code>content/economics/[section]-[chapter].md</code></em></p>
+                </div>
+            </div>
+
+            <div class="chapter-nav-bottom">
+                <button class="chapter-nav-btn prev" id="btn-prev" onclick="prevChapter()">← Previous</button>
+                <div class="page-indicator">
+                    <span class="current-page" id="current-page-num">1</span>
+                    <span class="total-pages">/ <span id="total-pages-num">5</span></span>
+                </div>
+                <button class="chapter-nav-btn next" id="btn-next" onclick="nextChapter()">Next →</button>
+            </div>
+
+            <div class="chapter-actions">
+                <button class="btn btn-secondary" onclick="markPageComplete()">✓ Mark Complete</button>
+                <button class="btn btn-secondary" onclick="addBookmark()">🔖 Bookmark</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../../index.html">Home</a>
+                    <a href="../../dashboard.html">Dashboard</a>
+                    <a href="../../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/storage.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        let currentSection = null;
+        let currentChapter = null;
+        let totalChapters = { basics: 4, indian: 4, global: 3 };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initBookTabs();
+            loadBookProgress();
+        });
+
+        function initBookTabs() {
+            document.querySelectorAll('.book-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const book = this.dataset.book;
+                    document.querySelectorAll('.book-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.chapter-list').forEach(list => list.classList.remove('active'));
+                    document.getElementById('list-' + book).classList.add('active');
+                });
+            });
+        }
+
+        function openChapter(section, chapter) {
+            currentSection = section;
+            currentChapter = chapter;
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('chapter-screen').style.display = 'block';
+            
+            const sectionNames = { basics: 'Economic Basics', indian: 'Indian Economy', global: 'Global Economy' };
+            document.getElementById('current-section').textContent = sectionNames[section];
+            document.getElementById('current-chapter').textContent = 'Chapter ' + chapter;
+            document.getElementById('current-page-num').textContent = chapter;
+            document.getElementById('total-pages-num').textContent = totalChapters[section];
+            
+            loadChapterContent(section, chapter);
+            updateNavButtons();
+            
+            StorageManager.saveLastVisitedPage(
+                `subjects/economics/book/${section}-${chapter}.html`,
+                `${sectionNames[section]} - Chapter ${chapter}`
+            );
+        }
+
+        function closeChapter() {
+            document.getElementById('welcome-screen').style.display = 'block';
+            document.getElementById('chapter-screen').style.display = 'none';
+            currentSection = null;
+            currentChapter = null;
+        }
+
+        function loadChapterContent(section, chapter) {
+            const titles = {
+                basics: ['Microeconomics', 'Macroeconomics', 'Money & Banking', 'Public Finance'],
+                indian: ['Five Year Plans', 'Economic Reforms', 'GST & Taxation', 'Agriculture Sector'],
+                global: ['International Trade', 'WTO & Organizations', 'Banking & Finance']
+            };
+            
+            const contentFile = `../../content/economics/${section}-${chapter}.md`;
+            const contentDiv = document.getElementById('chapter-content');
+            
+            document.getElementById('chapter-title').textContent = `Chapter ${chapter}: ${titles[section][chapter - 1]}`;
+            
+            fetch(contentFile)
+                .then(response => {
+                    if (!response.ok) throw new Error('File not found');
+                    return response.text();
+                })
+                .then(markdown => {
+                    contentDiv.innerHTML = `
+                        <div class="chapter-header">
+                            <h1>Chapter ${chapter}: ${titles[section][chapter - 1]}</h1>
+                        </div>
+                        <div class="chapter-body">
+                            ${convertMarkdownToHtml(markdown)}
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    contentDiv.innerHTML = `
+                        <div class="chapter-header">
+                            <h1>Chapter ${chapter}: ${titles[section][chapter - 1]}</h1>
+                        </div>
+                        <div class="chapter-body">
+                            <p><em>Create the file: <code>${contentFile}</code></em></p>
+                            <div class="highlight">
+                                <h3>📝 Add your notes here:</h3>
+                                <p>Write about <strong>${titles[section][chapter - 1]}</strong></p>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+
+        function convertMarkdownToHtml(markdown) {
+            let html = markdown;
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            html = html.replace(/^\- (.*$)/gim, '<li>$1</li>');
+            html = html.replace(/^(\d+)\. (.*$)/gim, '<li>$2</li>');
+            html = html.replace(/(<li>.*<\/li>\n)+/g, '<ul>$&</ul>');
+            html = html.replace(/\n\n/g, '</p><p>');
+            html = html.replace(/\n/g, '<br>');
+            html = '<p>' + html + '</p>';
+            html = html.replace(/<p><\/p>/g, '');
+            return html;
+        }
+
+        function prevChapter() {
+            if (currentChapter > 1) openChapter(currentSection, currentChapter - 1);
+        }
+
+        function nextChapter() {
+            if (currentChapter < totalChapters[currentSection]) openChapter(currentSection, currentChapter + 1);
+        }
+
+        function updateNavButtons() {
+            document.getElementById('btn-prev').disabled = currentChapter === 1;
+            document.getElementById('btn-next').disabled = currentChapter === totalChapters[currentSection];
+        }
+
+        function markPageComplete() {
+            if (currentSection && currentChapter) {
+                const key = `economics-${currentSection}-${currentChapter}`;
+                StorageManager.setData(key, true);
+                const statusEl = document.getElementById(`status-${currentSection}-${currentChapter}`);
+                if (statusEl) { statusEl.textContent = '✓'; statusEl.style.color = 'var(--success)'; }
+                loadBookProgress();
+                showToast('Chapter marked as complete!', 'success');
+            }
+        }
+
+        function addBookmark() {
+            if (currentSection && currentChapter) {
+                const bookmarks = StorageManager.getData('bookmarks') || [];
+                const exists = bookmarks.find(b => b.subject === 'economics' && b.section === currentSection && b.chapter === currentChapter);
+                if (!exists) {
+                    bookmarks.push({ subject: 'economics', section: currentSection, chapter: currentChapter, title: `Economics - Chapter ${currentChapter}`, date: new Date().toISOString() });
+                    StorageManager.setData('bookmarks', bookmarks);
+                    showToast('Bookmark added!', 'success');
+                }
+            }
+        }
+
+        function loadBookProgress() {
+            let completed = 0, total = 0;
+            Object.keys(totalChapters).forEach(section => {
+                for (let i = 1; i <= totalChapters[section]; i++) {
+                    total++;
+                    if (StorageManager.getData(`economics-${section}-${i}`)) {
+                        completed++;
+                        const statusEl = document.getElementById(`status-${section}-${i}`);
+                        if (statusEl) { statusEl.textContent = '✓'; statusEl.style.color = 'var(--success)'; }
+                    }
+                }
+            });
+            const percentage = Math.round((completed / total) * 100);
+            document.getElementById('book-progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-percent').textContent = percentage + '%';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('book-sidebar').classList.toggle('open');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
+

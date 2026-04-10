@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economics - UPSC Study Portal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="reading-progress"></div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>UPSC Portal</span>
+            </div>
+            
+            <nav class="nav" id="main-nav">
+                <a href="../index.html" class="nav-link">🏠 Home</a>
+                <a href="../dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="history.html" class="nav-link">📜 History</a>
+                <a href="economics.html" class="nav-link active">📊 Economics</a>
+                <a href="geography.html" class="nav-link">🌍 Geography</a>
+                <a href="polity.html" class="nav-link">⚖️ Polity</a>
+                <a href="science.html" class="nav-link">🔬 Science</a>
+                <a href="../contact.html" class="nav-link">📞 Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">🌙</button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="subject-header" style="background: linear-gradient(135deg, #047857 0%, #065f46 100%);">
+        <div class="container">
+            <div class="subject-breadcrumb">
+                <a href="../index.html">Home</a> / Economics
+            </div>
+            <h1 class="subject-title">📊 Indian Economy</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 10px; max-width: 600px;">
+                Comprehensive coverage of Indian Economy, Economic Development, and Public Finance for UPSC.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="margin-top: -40px;">
+        <div class="container">
+            <div class="content-box" style="background: linear-gradient(135deg, #d1fae5, #10b981); padding: 25px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Your Progress</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Keep track of your completion status</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div class="card-progress" style="width: 200px; height: 12px;">
+                            <div class="card-progress-bar" id="economics-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="economics-progress-text" style="font-weight: 700; font-size: 1.2rem;">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-tabs">
+                <button class="tab-btn active" data-tab="summary">📋 Summary</button>
+                <button class="tab-btn" data-tab="cheatsheet">⚡ Cheatsheet</button>
+                <button class="tab-btn" data-tab="details">📖 Detailed Notes</button>
+            </div>
+
+            <div class="content-section active" id="summary">
+                <div class="content-box">
+                    <h3>📋 Quick Summary</h3>
+                    <ul>
+                        <li><strong>Economic Planning:</strong> Five-Year Plans, NITI Aayog (replaced Planning Commission)</li>
+                        <li><strong>Sectors:</strong> Agriculture, Industry, Services - their contributions to GDP</li>
+                        <li><strong>Fiscal Policy:</strong> Budget, Taxes (Direct & Indirect), Public Expenditure</li>
+                        <li><strong>Monetary Policy:</strong> RBI, Inflation, Repo Rate, CRR, SLR</li>
+                        <li><strong>Current Issues:</strong> GST, Demonetization, GDP Growth, Unemployment</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4>🌾 Agriculture</h4>
+                        <p>Green Revolution, White Revolution, PM-KISAN, Crop Insurance</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('economics', 'summary')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>🏭 Industry</h4>
+                        <p>MSME, Make in India, Industrial Policy, Exports</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('economics', 'cheatsheet')">Mark Complete</button>
+                    </div>
+                    <div class="card">
+                        <h4>💰 Fiscal & Monetary</h4>
+                        <p>Budget, RBI, GST, Inflation, Banking Reforms</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="markSectionComplete('economics', 'details')">Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="cheatsheet">
+                <div class="content-box">
+                    <h3>⚡ Important Points - Cheatsheet</h3>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">1</div>
+                        <div>
+                            <strong>Five-Year Plans</strong>
+                            <p style="margin: 5px 0 0;">12th Five-Year Plan (2012-2017) was last | NITI Aayog formed in 2015 | 15-year Vision Document</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">2</div>
+                        <div>
+                            <strong>GDP Components</strong>
+                            <p style="margin: 5px 0 0;">C=Consumption, I=Investment, G=Government Spending, X-M=Net Exports | Formula: Y=C+I+G+(X-M)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">3</div>
+                        <div>
+                            <strong>Tax Structure</strong>
+                            <p style="margin: 5px 0 0;">Direct Tax: Income Tax, Corporate Tax | Indirect Tax: GST (CGST, SGUT, IGST)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">4</div>
+                        <div>
+                            <strong>RBI Instruments</strong>
+                            <p style="margin: 5px 0 0;">Repo Rate (borrowing) | Reverse Repo (lending) | CRR (Cash Reserve Ratio) | SLR (Statutory Liquidity Ratio)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">5</div>
+                        <div>
+                            <strong>Important Indices</strong>
+                            <p style="margin: 5px 0 0;">WPI (Wholesale Price Index) | CPI (Consumer Price Index) | GDP Deflator</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cheatsheet-item">
+                        <div class="cheatsheet-number">6</div>
+                        <div>
+                            <strong>Schemes & Programs</strong>
+                            <p style="margin: 5px 0 0;">PM-KISAN, MGNREGA, PMJJBY, PMSBY, Mudra Yojana, Startup India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="details">
+                <div class="content-box">
+                    <h3>📖 Detailed Notes</h3>
+                    
+                    <h4 style="margin: 20px 0 15px; color: var(--primary);">Economic Planning in India</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li>Planning Commission established (1950) by Jawaharlal Nehru</li>
+                            <li>NITI Aayog (National Institution for Transforming India) formed on January 1, 2015</li>
+                            <li>12th Five-Year Plan focus: "Faster, More Inclusive and Sustainable Growth"</li>
+                            <li>Growth targets vs achievements: 8% target, actual ~6-7% average</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">Agriculture Sector</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li>Green Revolution (1960s): Norman Borlaug, M.S. Swaminathan - Wheat, Rice production increased</li>
+                            <li>White Revolution (Operation Flood): Dr. Verghese Kurien - Milk production increased</li>
+                            <li>PM-KISAN: Rs. 6000/year to farmer families</li>
+                            <li>Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop insurance scheme</li>
+                            <li>eNAM: Electronic National Agricultural Market</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 style="margin: 30px 0 15px; color: var(--primary);">GST (Goods and Services Tax)</h4>
+                    <div class="content-box" style="background: var(--bg-primary);">
+                        <ul>
+                            <li>Implemented from July 1, 2017</li>
+                            <li>Replaced multiple indirect taxes</li>
+                            <li>Four slabs: 5%, 12%, 18%, 28% + 0% for essential items</li>
+                            <li>GST Council: Joint forum of Centre and States</li>
+                            <li>Components: CGST (Central), SGUT (State), IGST (Integrated)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box" style="margin-top: 40px;">
+                <h3>✅ Study Checklist</h3>
+                <div class="checklist" data-subject="economics">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('economics', 0)">
+                        <span>Understand Five-Year Plans and NITI Aayog</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('economics', 1)">
+                        <span>Study GDP, GNI, and economic indicators</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('economics', 2)">
+                        <span>Learn about Fiscal and Monetary Policy</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('economics', 3)">
+                        <span>Review GST structure and implementation</span>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" onchange="toggleChecklist('economics', 4)">
+                        <span>Memorize important government schemes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 10px;">
+                        <div class="logo-icon">📚</div>
+                        <span>UPSC Portal</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9rem;">Your companion in the journey to becoming a civil servant.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../dashboard.html">Dashboard</a>
+                    <a href="../contact.html">Contact</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                © 2025 UPSC Study Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initChecklists();
+            loadProgress();
+        });
+
+        function loadProgress() {
+            const subjectProgress = StorageManager.getSubjectProgress('economics');
+            const progressBar = document.getElementById('economics-progress-bar');
+            const progressText = document.getElementById('economics-progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = subjectProgress + '%';
+            }
+            if (progressText) {
+                progressText.textContent = subjectProgress + '%';
+            }
+            
+            StorageManager.saveLastVisitedPage(window.location.href, document.title);
+        }
+    </script>
+</body>
+</html>
+
